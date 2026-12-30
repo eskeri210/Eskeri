@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Toz Ralli</title>
+<meta name="claude:search" content="Toz Ralli: tarayıcıda oynanan 3D ralli oyunu. Dört etapta (Kapadokya, Kaçkarlar, Uludağ, gece Toroslar) 4 araba aynı anda yarışır, ekran hep yataydır. Garajda araba ve renk seçilir, kopilot viraj notları verir. Canlı 3D arka planlı ana menü. 3D rally racing game.">
+<style>@font-face{font-family:'Kanit';font-style:italic;font-weight:900;src:url(baslik.ttf)}@font-face{font-family:'Saira Condensed';font-weight:500 600;src:url(yazi500.ttf)}@font-face{font-family:'Saira Condensed';font-weight:700 900;src:url(yazi700.ttf)}</style>
+<style>
+:root{--red:#e8361a;--ink:#10181b;--paper:#f7f2e6;--mut:#c9d0cd;--ease:cubic-bezier(.2,.9,.25,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html.rot body{position:fixed;left:100vw;top:0;width:100vh;height:100vw;height:var(--h);width:var(--w);transform:rotate(90deg);transform-origin:0 0}
+html,body{margin:0;height:100%;overflow:hidden;background:#1a2226;color-scheme:dark;touch-action:none;overscroll-behavior:none}
+body{color:var(--paper);font:500 17px/1.35 'Saira Condensed','Arial Narrow',sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2,.big{font-family:'Kanit','Arial Black',sans-serif;font-style:italic;font-weight:900;margin:0;line-height:.86;text-transform:none}
+.scr{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;pointer-events:none}
+.scr.on{opacity:1;visibility:visible;transition:opacity .35s;pointer-events:auto}
+.scr .a{transform:translateX(-46px);opacity:0;transition:transform .6s var(--ease),opacity .4s}
+.scr .b{transform:translateY(46px);opacity:0;transition:transform .6s var(--ease),opacity .4s}
+.scr.on .a,.scr.on .b{transform:none;opacity:1;transition-delay:calc(var(--i,0)*65ms + 80ms)}
+.cta{background:var(--red);color:#fff;font:italic 900 24px/1 'Kanit','Arial Black',sans-serif;padding:0 30px;height:58px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);position:relative;overflow:hidden;transition:filter .2s}
+.cta::after{content:'';position:absolute;top:0;bottom:0;width:46px;left:-80px;background:linear-gradient(90deg,transparent,#fff7,transparent);transform:skewX(-14deg);animation:sh 3.4s infinite}
+@keyframes sh{0%,55%{left:-80px}85%,100%{left:110%}}
+.cta:active{filter:brightness(1.2)}.cta:disabled{background:#59615f;color:#d5d8d4}.cta:disabled::after{display:none}
+.gh{height:48px;padding:0 20px;background:#10181bcc;font-weight:700;font-size:18px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.gh:active{background:#fff;color:var(--ink)}
+</style>
+<script>
+// Telefon dik dursa da oyun yatay çizilir.
+var VP={w:0,h:0,rot:false};
+function fitVP(){var W=innerWidth,H=innerHeight,d=document.documentElement,p=H>W,t=matchMedia('(pointer:coarse)').matches;VP.rot=p&&t;VP.w=VP.rot?H:W;VP.h=VP.rot?W:H;d.classList.toggle('rot',VP.rot);d.classList.toggle('por',p&&!t);d.style.setProperty('--w',VP.w+'px');d.style.setProperty('--h',VP.h+'px');}
+fitVP();addEventListener('resize',fitVP);
+</script></head><body>
+<canvas id="c"></canvas>
+
+<style>
+#wipe{position:fixed;inset:-2px;pointer-events:none;z-index:50;overflow:hidden}
+#wipe i{position:absolute;top:0;bottom:0;left:-30%;width:160%;background:var(--red);transform:translateX(-115%) skewX(-16deg)}
+#wipe i+i{background:var(--ink)}
+#wipe.in i{transform:translateX(0) skewX(-16deg);transition:transform .42s cubic-bezier(.7,0,.3,1)}#wipe.in i+i{transition-delay:.09s}
+#wipe.out i{transform:translateX(115%) skewX(-16deg);transition:transform .5s cubic-bezier(.6,0,.2,1)}#wipe.out i:first-child{transition-delay:.09s}
+#load{position:fixed;inset:0;z-index:51;display:grid;place-content:center;text-align:center;padding:20px;transition:opacity .3s;pointer-events:none}
+#load h1{font-size:clamp(56px,calc(var(--h)*.01*17),120px)}#load p{margin:18px 0 0;font-size:18px}
+#load b{display:block;height:6px;background:#fff2;margin-top:16px}#load b i{display:block;height:100%;width:8%;background:var(--red);transition:width .3s}
+</style>
+<div id="wipe" class="in"><i></i><i></i></div>
+<div id="load"><h1>Toz Ralli</h1><b><i id="lb"></i></b><p id="lt">Yollar hazırlanıyor</p></div>
+
+<style>
+#turn{position:fixed;left:50%;top:50%;translate:-50% -50%;rotate:-90deg;z-index:60;background:var(--paper);color:var(--ink);padding:18px 24px;text-align:center;font-weight:700;font-size:21px;opacity:0;pointer-events:none;transition:opacity .3s}
+#turn.on{opacity:1}#turn svg{display:block;width:70px;height:70px;margin:0 auto 6px;animation:tn 1.8s var(--ease) infinite}@keyframes tn{0%,20%{rotate:0deg}65%,100%{rotate:-90deg}}
+</style>
+<div id="turn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.6h2"/></svg>Telefonu yan çevir</div>
+<style>
+#menu::before,#stages::before,#garage::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b1316cc 0,#0b131694 22%,#0b13164d 42%,#0b131614 58%,transparent 70%),linear-gradient(0deg,#0b1316b0,transparent 34%)}
+#menu .in{position:absolute;inset:22px 26px;display:flex;flex-direction:column;justify-content:space-between}
+#menu h1{font-size:clamp(66px,calc(var(--h)*.01*23),150px);text-shadow:0 6px 30px #0006}
+#menu h1 span{display:block}#menu h1 span+span{margin-left:.36em;color:#fff}
+.trk{height:15px;width:clamp(180px,calc(var(--h)*.01*64),410px);margin-top:12px;background:repeating-linear-gradient(118deg,var(--red) 0 13px,transparent 13px 20px);animation:tr .9s linear infinite}
+@keyframes tr{to{background-position:22.6px 0}}
+#menu nav{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+#menu nav .r{display:flex;gap:4px}
+#lbl{position:absolute;right:26px;bottom:24px;text-align:right}
+#lbl strong{display:block;font:italic 900 30px/1 'Kanit',sans-serif}#lbl .d{display:flex;gap:7px;justify-content:flex-end;margin-top:8px}
+#lbl .d button{width:44px;height:26px;display:grid;place-items:center}#lbl .d button::before{content:'';width:100%;height:6px;background:#fff6;transform:skewX(-20deg);transition:.3s}#lbl .d button.on::before{background:var(--red);height:10px}
+.pt{position:absolute;right:26px;top:24px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:19px}
+.pt span{background:var(--paper);color:var(--ink);padding:7px 16px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);font-variant-numeric:tabular-nums}
+.ic{width:46px;height:46px;background:#10181bcc;display:grid;place-items:center;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}.ic svg{width:23px;height:23px}
+html.por{#menu .in{inset:20px 18px 26px;}#menu h1{font-size:min(calc(var(--w)*.01*25),140px);margin-top:62px}#menu::before,#stages::before,#garage::before{background:linear-gradient(180deg,#0b1316cc,transparent 40%),linear-gradient(0deg,#0b1316e6,transparent 52%)}
+#menu nav{align-items:stretch}#menu nav .r button{flex:1}#lbl{right:18px;bottom:226px}.pt{right:18px;top:18px}}
+@media(max-height:360px),(orientation:portrait) and (max-width:360px){#menu .in{inset:14px 20px}.cta{height:50px}#menu nav{gap:6px}}
+</style>
+<section id="menu" class="scr"><div class="in">
+<div><h1><span class="a">Toz</span><span class="a" style="--i:1">Ralli</span></h1><div class="trk a" style="--i:2"></div></div>
+<nav><button class="cta a" style="--i:3" data-go="stages">Yarışa başla</button><div class="r a" style="--i:4"><button class="gh" data-go="mod">Modifiye</button><button class="gh" data-go="garage">Garaj</button><button class="gh" data-go="set">Ayarlar</button></div></nav></div>
+<div class="pt b" style="--i:3"><span class="kr">0 puan</span><button class="ic snd" aria-label="Sesi aç veya kapat"></button></div>
+<div id="lbl" class="b" style="--i:5"><strong id="lbn"></strong><span id="lby"></span><div class="d" id="lbd"></div></div>
+</section>
+
+<style>
+.top{position:absolute;left:26px;top:20px;display:flex;align-items:center;gap:14px}.top h2{font-size:38px}
+#cards{position:absolute;left:0;right:0;bottom:92px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 26px;touch-action:pan-x pan-y;scrollbar-width:none}
+#cards::-webkit-scrollbar{display:none}
+.card{flex:1 1 0;min-width:176px;max-width:290px;scroll-snap-align:center;text-align:left;background:#10181be0;height:min(190px,calc(var(--h)*.01*43));padding:13px 15px;display:grid;grid-template-columns:1fr 54px;gap:8px;position:relative;transition:background .3s,color .3s,transform .4s var(--ease)}
+.card.on{background:var(--paper);color:var(--ink);transform:translateY(-6px)}
+.card strong{display:block;font:italic 900 21px/1 'Kanit',sans-serif;margin-bottom:5px}.card .m{font-size:16px;line-height:1.25}
+.card .t{align-self:end;font-weight:700;font-variant-numeric:tabular-nums;font-size:17px}.card svg{width:54px;height:100%;grid-row:1/3;grid-column:2}
+.card polyline{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.card::before{content:'';position:absolute;left:0;top:0;height:6px;width:100%;background:var(--k)}
+#stages .go{position:absolute;right:26px;bottom:20px;display:flex;gap:4px;align-items:center}
+#stages .info{position:absolute;left:26px;bottom:34px;font-size:17px}
+html.por{.top{left:18px;top:18px}#stages .info{bottom:auto;top:78px;left:18px}#stages .go{left:18px;right:18px}#stages .go .cta{flex:1}.card{height:200px}#cards{bottom:100px}}
+@media(max-height:360px),(orientation:portrait) and (max-width:360px){.card{height:140px}#cards{bottom:78px}#stages .go{bottom:14px}.top{top:12px}.top h2{font-size:30px}}
+.card{overflow:hidden;padding:12px 13px;grid-template-columns:1fr 46px;grid-template-rows:1fr auto;gap:4px 6px}.card svg{width:46px;height:100%;max-height:104px;grid-row:1}.card .m{font-size:15px;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.card .t{grid-column:1/3;font-size:15px}.card strong{font-size:19px}
+</style>
+<section id="stages" class="scr"><div class="top a"><button class="gh" data-go="menu">Geri</button><h2>Etap seç</h2></div>
+<div id="cards" class="b"></div><div class="info a" id="sinf" style="--i:2"></div><div class="go b" style="--i:3"><button class="cta" id="go">Start çizgisine</button></div></section>
+
+<style>
+#garage .pan{position:absolute;right:0;top:0;bottom:0;width:min(350px,calc(var(--w)*.01*46));padding:22px 26px 20px;display:flex;flex-direction:column;justify-content:flex-end;gap:11px}
+#garage h2{font-size:42px}html:not(.por){#garage::before{background:linear-gradient(270deg,#0b1316e0 0,#0b1316b8 26%,#0b13165c 44%,#0b131614 58%,transparent 68%)}}#garage p{margin:0;font-size:17px;line-height:1.25}
+.stt{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;align-items:center}.stt i{display:block;height:9px;background:#fff3;transform:skewX(-20deg)}.stt i b{display:block;height:100%;background:var(--red);transition:width .5s var(--ease)}
+#sw{display:flex;gap:5px}#sw button{flex:1;height:44px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);position:relative}#sw button.on::after{content:'';position:absolute;left:25%;right:25%;bottom:7px;height:5px;background:#fff;box-shadow:0 0 0 2px #0008}
+#garage .nv{display:flex;gap:4px}#garage .nv .cta{flex:1;padding:0 10px;font-size:20px;height:50px}#garage .nv .gh{width:52px;height:50px;padding:0;display:grid;place-items:center}
+#orb{position:absolute;inset:80px 0 0 0;touch-action:none}
+html.por{#garage .pan{left:0;top:auto;width:auto;padding:60px 18px 22px;background:linear-gradient(0deg,#0b1316e8 60%,transparent)}}
+@media(max-height:360px),(orientation:portrait) and (max-width:360px){#garage .pan{gap:7px;padding-block:12px}#garage h2{font-size:32px}}
+</style>
+<section id="garage" class="scr"><div id="orb"></div><div class="top a"><button class="gh" data-go="menu">Geri</button><span class="kr" style="font-weight:700;font-size:19px">0 puan</span></div>
+<div class="pan b"><h2 id="gn"></h2><p id="gd"></p><div class="stt" id="gs"></div><div id="sw"></div><button class="gh" id="gmod">Modifiye et</button><div class="nv"><button class="gh" id="gp" aria-label="Önceki araba"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M14 2 6 10l8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><button class="cta" id="gb"></button><button class="gh" id="gx" aria-label="Sonraki araba"><svg width="20" height="20" viewBox="0 0 20 20"><path d="m6 2 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button></div></div></section>
+
+<style>
+#set,#pause,#fin{background:#0b1316b8;z-index:20}
+.sheet{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(600px,calc(calc(var(--w)*.01*100) - 28px));max-height:calc(calc(var(--h)*.01*100) - 20px);overflow-y:auto;touch-action:pan-y;background:var(--paper);color:var(--ink);padding:18px 22px}
+.sheet h2{font-size:38px;margin-bottom:12px}.sheet .gh{background:var(--ink);color:#fff}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 26px;margin-bottom:14px}.opt>div{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid #0002}
+.opt button{height:44px;min-width:104px;padding:0 14px;background:#10181b1a;font-weight:700}.opt button.on{background:var(--ink);color:#fff}
+#set h2{font-size:28px;margin-bottom:4px}#set .opt{margin-bottom:10px}#set .opt>div{min-height:45px}#set .opt button{height:40px}.opt .stp{display:flex;align-items:center;gap:3px}.opt .stp button{min-width:44px;padding:0;font-size:24px;background:var(--ink);color:#fff}.opt .stp b{width:34px;text-align:center;font-size:21px;font-variant-numeric:tabular-nums}
+.rw{display:flex;gap:4px;flex-wrap:wrap}.rw .cta{flex:1 1 170px;font-size:21px;height:52px;padding:0 16px}.rw .gh{flex:1 1 90px;height:52px}
+#fin .g{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-bottom:12px}#ft{font-size:clamp(48px,calc(var(--h)*.01*15),74px);font-variant-numeric:tabular-nums;color:var(--red);line-height:1;margin-bottom:6px}
+#fl{margin:0;padding:0;list-style:none;font-size:17px;font-variant-numeric:tabular-nums}#fl li{display:grid;grid-template-columns:22px 1fr auto;padding:7px 9px}#fl li.me{background:var(--red);color:#fff;font-weight:700}
+html.por{#fin .g{grid-template-columns:1fr}}
+</style>
+<style>
+#mod::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,#0b1316f2 0,#0b1316d8 30%,#0b13164d 50%,transparent 62%)}
+#morb{position:absolute;inset:66px 0 0 0;touch-action:none}
+#mpan{position:absolute;right:0;top:0;bottom:0;width:min(372px,calc(var(--w)*.01*54));padding:12px 16px 12px 10px;display:flex;flex-direction:column;gap:8px;transition:width .3s var(--ease)}#mod.wide #mpan{width:min(430px,calc(var(--w)*.01*58))}
+#mt{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;flex:none}#mt button{height:44px;background:#ffffff1c;font-weight:700;font-size:16px}#mt button.on{background:var(--paper);color:var(--ink)}
+#mbody{flex:1;min-height:0;overflow-y:auto;touch-action:pan-x pan-y;scrollbar-width:none;padding-bottom:8px}#mbody::-webkit-scrollbar{display:none}#mbody h3{margin:9px 0 5px;font-size:17px;font-weight:600;color:var(--mut)}#mbody p{margin:10px 0;font-size:17px;color:var(--mut)}
+.cs{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.cs button{height:38px;box-shadow:inset 0 0 0 1px #fff3}.cs button.on{box-shadow:0 0 0 3px #fff,inset 0 0 0 3px #10181b}
+.ch{display:flex;flex-wrap:wrap;gap:5px}.ch button{height:42px;padding:0 13px;background:#ffffff1c;font-weight:600;font-size:17px;flex:1 1 auto}.ch button.on{background:var(--red)}
+.pg{margin:6px 0}.pg button{height:40px;padding:0 8px}#mod.wide #mpan,#mpan{background:linear-gradient(90deg,transparent,#0b1316b0 7%)}.pst{position:sticky;top:0;z-index:2;background:#10181bf5;padding:5px 6px 1px;margin:0 -2px 6px}#pcv{display:block;width:min(100%,196px);margin:0 auto;aspect-ratio:2;filter:drop-shadow(0 5px 12px #0009)}
+.kb{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.kb button{height:36px;background:#ffffff24;font-weight:700;font-size:18px}.kb button:active{background:var(--red)}.kb .w{grid-column:span 3}
+#sw{display:none!important}#mpts{background:var(--paper);color:var(--ink);font-weight:700;font-size:17px;padding:5px 13px;white-space:nowrap}#mod .top{gap:11px}#mod.wide #mname{display:none}
+.cs button,.ch button{position:relative}.cs .lk::after{content:'';position:absolute;right:4px;bottom:4px;width:11px;height:9px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px #10181b}.cs .lk::before{content:'';position:absolute;right:6px;bottom:12px;width:7px;height:7px;border:2px solid #fff;border-bottom:0;border-radius:5px 5px 0 0;box-sizing:border-box;filter:drop-shadow(0 0 1px #10181b)}.ch small{display:block;font-size:13px;line-height:1;color:#ffd98a;font-weight:700}.ch .on small{color:#fff}.ch button{line-height:1.1}
+#mbuy{display:none;flex:none;align-items:center;gap:6px;background:var(--paper);color:var(--ink);padding:6px 6px 6px 12px}#mbuy div{flex:1;line-height:1.1}#mbuy b{display:block;font:italic 900 21px/1.1 'Kanit',sans-serif}#mbuy span{font-size:14px}#mbuy button{height:44px;padding:0 13px;font-weight:700;font-size:17px;background:#10181b1c}#mbuy .go{background:var(--red);color:#fff}#mbuy .go:disabled{background:#59615f}
+.up{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #fff2}.up b{font:italic 900 21px/1.1 'Kanit',sans-serif;display:block}.up span{font-size:16px;color:var(--mut)}.up i{display:flex;gap:4px;margin-top:4px}.up u{width:34px;height:7px;background:#fff3;transform:skewX(-20deg)}.up u.on{background:var(--red)}.up button{height:46px;min-width:120px;background:var(--red);font-weight:700;font-size:17px;padding:0 10px}.up button:disabled{background:#59615f}
+html.por{#mpan,#mod.wide #mpan{left:0;top:42%;width:auto}#mod::before{background:linear-gradient(0deg,#0b1316f2 50%,transparent 66%)}}
+@media(max-height:360px),(orientation:portrait) and (max-width:360px){.kb button{height:29px}#pcv{width:190px}.cs button{height:33px}}
+</style>
+<section id="mod" class="scr"><div id="morb"></div><div class="top a"><button class="gh" id="mback">Geri</button><h2 id="mname" style="font-size:28px"></h2><span id="mpts"></span></div><div id="mpan" class="b"><div id="mt"></div><div id="mbody"></div><div id="mbuy"></div></div></section>
+<section id="set" class="scr"><div class="sheet b"><h2>Ayarlar</h2><div class="opt" id="opt"></div><div class="rw"><button class="cta" id="sok">Tamam</button></div></div></section>
+
+<style>
+#hud{z-index:5;text-shadow:0 1px 5px #000a}#hud.on{pointer-events:none}#hud button,#hud .ctl{pointer-events:auto}
+#tm{position:absolute;left:calc(var(--mw) + 30px);top:14px;font-variant-numeric:tabular-nums}#tm b{font:italic 900 34px/1 'Kanit',sans-serif;display:block;font-variant-numeric:tabular-nums}#tm span{display:inline-block;margin-top:4px;padding:2px 10px;font-weight:700;font-size:18px;background:#10181bc0;text-shadow:none}#tm span.up{background:#0e7a43}#tm span.dn{background:var(--red)}
+#tm{display:flex;gap:12px}#ps{font:italic 900 62px/.95 'Kanit','Arial Black',sans-serif}#ps small{font-size:26px}#tags s{position:absolute;left:0;top:0;text-decoration:none;font-weight:700;font-size:15px;line-height:1;padding:3px 8px;background:#10181bb8;text-shadow:none;white-space:nowrap;visibility:hidden}
+#nt{position:absolute;left:calc(var(--mw) + 224px);top:12px;display:flex;gap:6px;align-items:flex-start;text-shadow:none}
+#nt .n{background:var(--paper);color:var(--ink);width:88px;height:92px;display:grid;place-items:center;position:relative;animation:nin .3s var(--ease)}#nt .n+.n{transform:scale(.66);transform-origin:0 0;opacity:.85}
+@keyframes nin{from{translate:40px 0;opacity:0}}
+#nt svg{width:58px;height:58px;margin-top:-20px}#nt b{position:absolute;bottom:2px;left:0;right:0;text-align:center;font:700 19px/1.2 'Saira Condensed',sans-serif}#nt .n.hot{background:var(--red);color:#fff}
+#hud{--mw:clamp(92px,calc(var(--h)*.29),118px)}
+#map{position:absolute;left:18px;top:12px;width:var(--mw);display:block;text-shadow:none}#mc{display:block;width:100%;height:var(--mw);border-radius:50%;background:#26302f;box-shadow:0 0 0 3px #10181b,0 0 0 5px #f7f2e6d9,0 4px 14px #000a}
+#hud.mbig #mc{height:clamp(120px,calc(var(--h) - 236px),200px);border-radius:16px}#mk{position:relative;display:inline-block;margin-top:-9px;height:21px;padding:0 9px;background:var(--ink);color:var(--paper);font-weight:700;font-size:14px;line-height:21px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#sp{position:absolute;right:24px;top:62px;text-align:right}#sp b{font:italic 900 54px/.9 'Kanit',sans-serif;font-variant-numeric:tabular-nums}#sp div{height:8px;width:150px;background:#0007;margin:6px 0 0 auto;transform:skewX(-20deg)}#sp div i{display:block;height:100%;background:var(--paper)}#sp div i.r{background:var(--red)}#sp span{font-weight:700;font-size:19px}
+#hud .tb{position:absolute;right:20px;top:10px;display:flex;gap:3px}
+.ctl{position:absolute;touch-action:none}
+#wh{left:20px;bottom:16px;width:172px;height:172px}#wh svg{width:100%;height:100%;filter:drop-shadow(0 3px 9px #0008)}
+#bl,#brr{bottom:22px;width:92px;height:104px;background:#10181b80;display:none;place-items:center;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}#bl{left:14px}#brr{left:108px}#bl.dn,#brr.dn{background:var(--red)}
+.pd{background:#10181b99;display:grid;place-items:end center;padding-bottom:9px;font-weight:700;font-size:18px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}.pd.dn{background:var(--red)}
+.pd::before{content:'';position:absolute;inset:10px 24% 38px;background:repeating-linear-gradient(0deg,#fff9 0 3px,transparent 3px 11px)}
+#gas{right:18px;bottom:18px;width:88px;height:136px}#brk{right:110px;bottom:18px;width:88px;height:100px}#hb{right:110px;bottom:124px;width:88px;height:56px}#hb::before{display:none}#hb{place-items:center;padding:0;font-size:17px}
+#hud.cock #wh{opacity:.3}#hud.cock .pd:not(.dn){background:#10181b55}#hud.btn #wh{display:none}#hud.btn #bl,#hud.btn #brr{display:grid}#hud.key .ctl{display:none}
+#cd{position:absolute;left:50%;top:44%;translate:-50% -50%;font-size:min(calc(var(--h)*.01*42),calc(var(--w)*.01*40))}#cd.p{animation:cd .9s var(--ease) both}@keyframes cd{from{scale:1.9;opacity:0}25%{scale:1;opacity:1}80%{opacity:1}to{opacity:0;scale:.92}}
+#msg{position:absolute;left:50%;top:128px;translate:-50% 0;font:italic 900 24px/1.1 'Kanit',sans-serif;text-align:center;opacity:0;transition:opacity .3s;white-space:nowrap}
+html.por{#nt{top:166px;left:140px}#msg{top:272px}.trk{width:calc(var(--w)*.01*58)}#wh{width:154px;height:154px;left:8px}#gas{right:10px;width:78px}#brk,#hb{right:90px;width:74px}#bl{left:6px;width:80px}#brr{left:88px;width:80px}#sp{right:16px}#sp b{font-size:46px}#hud .tb{right:12px}}
+@media(max-height:360px),(orientation:portrait) and (max-width:360px){#wh{width:148px;height:148px;bottom:8px}#gas{height:112px}#brk{height:84px}#hb{bottom:106px;height:46px}#nt .n{width:76px;height:80px}#nt svg{width:48px;height:48px}#msg{top:104px}}
+@media (prefers-reduced-motion:reduce){.trk,.cta::after{animation:none}}
+@media(max-width:700px) and (orientation:landscape),(max-height:700px) and (orientation:portrait){#tm{gap:8px}#ps{font-size:46px}#ps small{font-size:20px}#tm b{font-size:26px}#tm span{font-size:15px;padding:2px 7px}#nt{left:calc(var(--mw) + 176px)}#nt .n+.n{display:none}}
+</style>
+<section id="hud" class="scr"><div id="tm"><em id="ps">4<small>/4</small></em><div><b id="tv">0:00.0</b><span id="dl">Hazır</span></div></div><button id="map" aria-label="Harita: yakın veya bütün etap"><canvas id="mc"></canvas><span id="mk">Finişe 0,0 km</span></button><div id="tags"><s></s><s></s><s></s></div><div id="nt"></div>
+<div class="tb"><button class="ic" id="bcam" aria-label="Kamerayı değiştir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="ic" id="bced" aria-label="Kamerayı ayarla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg></button><button class="ic" id="brst" aria-label="Yola dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 5v5h5M5.5 10a7.5 7.5 0 1 1-1 5"/></svg></button><button class="ic" id="bps" aria-label="Duraklat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>
+<div id="sp"><b id="kmh">0</b> <span>km/s</span><div><i id="rv"></i></div><span id="gr">1</span></div>
+<div id="cd" class="big"></div><div id="msg"></div>
+<div id="wh" class="ctl"><svg viewBox="0 0 200 200"><g id="whg"><circle cx="100" cy="100" r="84" fill="none" stroke="#14191b" stroke-width="23"/><circle cx="100" cy="100" r="84" fill="none" stroke="#3b4446" stroke-width="3" stroke-dasharray="4 6"/><path d="M92 6h16v22H92z" fill="#e8361a"/><path d="M22 96 82 88v26L30 122zM178 96l-60-8v26l52 8zM90 112h20l8 66H82z" fill="#262e31"/><circle cx="100" cy="102" r="27" fill="#14191b"/><circle cx="100" cy="102" r="20" fill="#e8361a"/><path d="m90 94 12 8-12 8zM100 94l12 8-12 8z" fill="#fff"/></g></svg></div>
+<button id="bl" class="ctl" aria-label="Sola"><svg width="40" height="40" viewBox="0 0 20 20"><path d="M13 2 5 10l8 8" fill="none" stroke="#fff" stroke-width="3"/></svg></button><button id="brr" class="ctl" aria-label="Sağa"><svg width="40" height="40" viewBox="0 0 20 20"><path d="m7 2 8 8-8 8" fill="none" stroke="#fff" stroke-width="3"/></svg></button>
+<button id="hb" class="ctl pd">El freni</button><button id="brk" class="ctl pd">Fren</button><button id="gas" class="ctl pd">Gaz</button></section>
+
+<style>
+#ced{z-index:18}#cedt{position:absolute;inset:0;touch-action:none}#ced .hint{position:absolute;left:50%;top:14px;translate:-50% 0;background:#10181bcc;padding:7px 16px;font-weight:700;font-size:17px;white-space:nowrap;pointer-events:none}
+#cedp{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:7px;pointer-events:none}#cedp>*{pointer-events:auto}
+#cedc{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}#cedc button{height:44px;padding:0 15px;background:#10181bd9;font-weight:700;font-size:17px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}#cedc button.on{background:var(--paper);color:var(--ink)}
+#cedr{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;align-items:center}#cedr .s{display:flex;align-items:center;background:#10181bd9;height:46px}#cedc .cta{height:44px;font-size:19px;padding:0 26px;background:var(--red)}#cedr .s span{padding:0 9px;font-size:16px;font-weight:600;min-width:74px;text-align:center}#cedr .s button{width:44px;height:46px;font-size:25px;font-weight:700;background:#ffffff1c}#cedr .s button:active{background:var(--red)}#cedr .cta{height:46px;font-size:19px;padding:0 24px}#cedr .gh{height:46px}
+</style>
+<section id="ced" class="scr"><div id="cedt"></div><div class="hint">Sürükle: döndür. İki parmak: yakınlaştır</div><div id="cedp"><div id="cedc"></div><div id="cedr"></div></div></section>
+<section id="pause" class="scr"><div class="sheet b" style="width:min(430px,calc(calc(var(--w)*.01*100) - 28px))"><h2>Mola</h2><div class="rw"><button class="cta" id="pc">Devam et</button><button class="gh" id="pr2">Baştan başla</button><button class="gh" id="pk">Kamera</button><button class="gh" id="pa">Ayarlar</button><button class="gh" id="pm">Ana menü</button></div></div></section>
+<section id="fin" class="scr"><div class="sheet b"><div class="g"><div><h2 id="fh"></h2><div class="big" id="ft"></div><p id="fp" style="margin:0;font-size:18px"></p></div><ol id="fl"></ol></div><div class="rw"><button class="cta" id="fn">Sıradaki etap</button><button class="gh" id="fr">Tekrar</button><button class="gh" id="fm">Ana menü</button></div></div></section>
+
+<script src="engine.js"></script><script src="world.js"></script><script src="car.js"></script><script src="audio.js"></script><script src="cockpit.js"></script><script src="game.js"></script><script src="mod.js"></script><script>boot();</script>
+</body></html>
