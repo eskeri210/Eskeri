@@ -40,9 +40,8 @@ function buildCockpit(C) {
   m.box([-.02, H - .115, zT + .02], [.25, .062, .02], blk); m.quad([.095, H - .14, zT + .008], [-.135, H - .14, zT + .008], [-.135, H - .09, zT + .005], [.095, H - .09, zT + .005], cc('#ffffff', 8));
   // yangın söndürücü, saat
   tube(m, [-.5, .42, .5], [-.2, .42, .5], .055, red, 12); m.box([ex - .26, B + .055, .6], [.09, .045, .04], blk); ball(m, [ex - .26, B + .055, .578], .014, cc('#ff4a1c', 3), 8);
-  // kopilot: dizler, yol notu defteri, kollar
-  const p = -ex, su = [0, 0, 0, 9], sw = [1, 1, 1, 9], gl2 = cc('#cfcabf', 5); for (const s of [-1, 1]) { chain(m, [[p + s * .13, .56, -.2], [p + s * .12, .69, .3], [p + s * .1, .36, .66]], [.095, .08, .06], su, 10); chain(m, [[p + s * .25, H - .42, -.26], [p + s * .3, .76, -.02], [p + s * .13, .79, .2]], [.062, .052, .04], su, 10); tube(m, [p + s * .165, .784, .158], [p + s * .145, .787, .185], .043, sw, 10); ball(m, [p + s * .115, .795, .225], .045, gl2, 10, [1, .7, 1.15]); for (let f = 0; f < 4; f++) tube(m, [p + s * (.1 - f * .012), .802, .235 + f * .016], [p + s * (.052 - f * .01), .815, .238 + f * .018], .0095, gl2, 6); }
-  { const y0 = .765, y1 = .84, z0 = .14, z1 = .38; m.quad([p + .135, y0, z0], [p - .135, y0, z0], [p - .135, y1, z1], [p + .135, y1, z1], [0, 0, 0, 0]); const k = m.v.length - 40; [[.5, 1], [1, 1], [1, .28], [.5, .28]].forEach((u, i) => { m.v[k + i * 10 + 6] = u[0]; m.v[k + i * 10 + 7] = u[1]; m.v[k + i * 10 + 9] = 4; }); }
+  // boş yolcu koltuğu
+  { const p = -ex, k = cc('#1d2023', 5), a = cc('#c4301c', 5); m.box([p, .5, -.12], [.46, .16, .5], k); m.box([p, .86, -.42], [.46, .66, .12], k, .82); m.box([p, 1.16, -.4], [.24, .16, .11], k); for (const s of [-1, 1]) { m.box([p + s * .24, .62, -.14], [.07, .2, .5], k); m.box([p + s * .09, .84, -.345], [.05, .58, .015], a); } m.box([p, .6, -.3], [.09, .07, .03], cc('#9aa0a2', 2)); }
   o.cab = m.done();
   // ön cam: kir, silecek izi, güneş bandı
   { const g = new Mesh(), N = 6; for (let i = 0; i <= N; i++) for (let j = 0; j <= 1; j++) { const u = i / N, q = 1 - u * 2, Y = lerp(B + .005, H - .035, j); g.vert([q * lerp(wb, wr, j) * .97, Y, lerp(zB - .045, zT + .01, j) - .05 * q * q * (1 - j)], [0, .5, -.86], [u, j, 0, 7]); } for (let i = 0; i < N; i++) { const k = i * 2; g.tri(k, k + 2, k + 3); g.tri(k, k + 3, k + 1); } o.glass = g.done(); }
@@ -87,12 +86,12 @@ void main(){ int m=int(c.a+.5); vec3 v=normalize(uCam-p),N=normalize(n); if(dot(
   const c = CK.cv = document.createElement('canvas'); c.width = 512; c.height = 256; CK.g2 = c.getContext('2d'); CK.t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, CK.t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
   const g = CK.g2; g.fillStyle = '#10181b'; g.fillRect(256, 0, 256, 66); g.fillStyle = '#f7f2e6'; g.font = "italic 900 38px 'Kanit',Arial Black,sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('TOZ RALLİ', 384, 36);
 }
-function dash2D(c) { // canlı gösterge ve kopilotun defteri
+function dash2D(c) { // canlı gösterge
   const g = CK.g2, W = 256, k = c.gear, v = Math.round(Math.abs(c.sp) * 3.6), r = c.rpm; g.save(); g.fillStyle = '#05080a'; g.fillRect(0, 0, 256, 256); g.scale(.5, 1);
   for (let i = 0; i < 12; i++) { const on = r > .45 + i * .045, col = i < 5 ? '#27d65a' : i < 9 ? '#ffc21a' : '#ff2a12'; g.fillStyle = on && (r < .95 || CK.fr % 4 < 2) ? col : '#1a2226'; g.beginPath(); g.arc(38 + i * 39.6, 22, 14, 0, 7); g.fill(); }
   g.fillStyle = '#16323a'; g.fillRect(20, 46, 472, 26); g.fillStyle = r > .9 ? '#ff3b1c' : '#39d3ff'; g.fillRect(20, 46, 472 * r, 26); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.font = '900 170px Arial Black,Arial,sans-serif'; g.fillText(c.sp < -.5 ? 'R' : Math.abs(c.sp) < .3 ? 'N' : k, 110, 168);
   g.font = '900 104px Arial,sans-serif'; g.fillText(v, 330, 132); g.font = '700 32px Arial,sans-serif'; g.fillStyle = '#8fb3bd'; g.fillText('km/s', 460, 148); g.fillStyle = '#ffd21f'; g.font = '700 46px Arial,sans-serif'; g.fillText(fmt(G.t + G.pen).slice(0, -1), 310, 214); g.fillStyle = '#8fb3bd'; g.font = '700 30px Arial,sans-serif'; g.fillText(Math.round(90 + r * 690) * 10, 450, 216); g.restore();
-  const N = G.W.T.notes, key = G.W.st.id + G.ni; if (key !== CK.pg) { CK.pg = key; g.fillStyle = '#f4eed8'; g.fillRect(256, 72, 256, 184); g.strokeStyle = '#b9c7cf'; g.lineWidth = 1.5; for (let y = 106; y < 256; y += 36) { g.beginPath(); g.moveTo(262, y); g.lineTo(506, y); g.stroke(); } g.textAlign = 'left'; g.font = "700 30px 'Saira Condensed',Arial,sans-serif"; for (let i = 0; i < 5; i++) { const n = N[G.ni + i]; if (!n) break; g.fillStyle = i ? '#1c2a44' : '#d8260f'; g.fillText((i ? '' : '› ') + (n.kind === 'z' ? 'Tümsek !' : (n.dir > 0 ? 'Sağ ' : 'Sol ') + n.sev) , 272, 92 + i * 36); g.fillStyle = '#7a8088'; g.fillText(Math.round(n.i * DS / 10) * 10 + ' m', 420, 92 + i * 36); } }
+  CK.pg = 1;
   gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, CK.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, CK.cv);
 }
 /* matris yardımcıları */

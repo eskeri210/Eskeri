@@ -6,12 +6,10 @@ import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.speech.tts.TextToSpeech;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
-import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -23,15 +21,12 @@ import android.widget.FrameLayout;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.Locale;
 
 /** Oyunu uygulamanın içindeki dosyalardan açar; internete hiç çıkmaz. */
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
     private FrameLayout kok;
-    private TextToSpeech ses;
-    private volatile boolean sesHazir = false;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -51,13 +46,6 @@ public class MainActivity extends Activity {
         });
         setContentView(kok);
         webKur();
-        ses = new TextToSpeech(getApplicationContext(), durum -> {
-            if (durum == TextToSpeech.SUCCESS && ses != null) {
-                int r = ses.setLanguage(new Locale("tr", "TR"));
-                ses.setSpeechRate(1.3f);
-                sesHazir = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
-            }
-        });
     }
 
     private void webKur() {
@@ -73,7 +61,6 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setTextZoom(100);
-        web.addJavascriptInterface(new Kopru(), "TozAndroid");
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest istek) {
@@ -111,14 +98,6 @@ public class MainActivity extends Activity {
         return "application/octet-stream";
     }
 
-    /** Oyunun Android'den kullandığı tek şey: kopilotun konuşması. */
-    private class Kopru {
-        @JavascriptInterface
-        public void say(String metin) {
-            if (sesHazir && ses != null && metin != null) ses.speak(metin, TextToSpeech.QUEUE_FLUSH, null, "not");
-        }
-    }
-
     private void tamEkran() {
         if (Build.VERSION.SDK_INT >= 30) {
             WindowInsetsController c = getWindow().getInsetsController();
@@ -150,7 +129,6 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
-        if (ses != null) ses.stop();
         web.onPause();
         super.onPause();
     }
@@ -163,7 +141,6 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        if (ses != null) { ses.shutdown(); ses = null; }
         kok.removeAllViews();
         web.destroy();
         super.onDestroy();

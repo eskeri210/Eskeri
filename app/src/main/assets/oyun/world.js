@@ -3,10 +3,13 @@
 const hex = h => [1, 3, 5].map(i => Math.pow(parseInt(h.substr(i, 2), 16) / 255, 2.2));
 const mulc = (h, k) => hex(h).map(v => v * k);
 const STAGES = [
-  { id: 'kapadokya', beam: .14, mist: 0.12, rip: 1, ad: 'Peri Bacaları', yer: 'Kapadokya', not: 'Gün batımı, kuru toprak', seed: 21, len: 2300, grip: 1.0, sun: [.62, .30, .62], sunC: mulc('#ffc08a', 3.1), zen: mulc('#4a78b8', .75), hor: mulc('#ffc79a', .85), gnd: mulc('#b08058', .32), fog: mulc('#f2b489', .85), fogP: [.0021, .93], g1: hex('#94875e'), g2: hex('#b89a70'), rk: hex('#d8b48c'), so: hex('#c79a6a'), rd: hex('#c9a07a'), dust: [.72, .5, .32], cl: .5, mt: 1, mtC: mulc('#a8745c', .7), hill: 26, veg: 'bozkir', snow: 0, wet: 0, head: 0, renk: '#e2703a' },
-  { id: 'kackar', beam: .34, mist: 0.5, rip: 0, ad: 'Yayla Yolu', yer: 'Kaçkarlar', not: 'Islak çakıl, çam ormanı', seed: 58, len: 2500, grip: .92, sun: [-.5, .62, .45], sunC: mulc('#fff0d2', 2.9), zen: mulc('#3f7cc4', .8), hor: mulc('#cfe3ea', .82), gnd: mulc('#54683c', .3), fog: mulc('#c3d8de', .8), fogP: [.0026, .95], g1: hex('#4f7a2c'), g2: hex('#86a044'), rk: hex('#7d7a70'), so: hex('#7d6244'), rd: hex('#8c7a62'), dust: [.4, .33, .25], cl: .56, mt: 1.7, mtC: mulc('#3f5e4a', .6), hill: 46, veg: 'orman', snow: 0, wet: 1, head: 0, renk: '#3f8f4a' },
-  { id: 'uludag', beam: .24, mist: 0.4, rip: 0.8, ad: 'Beyaz Zirve', yer: 'Uludağ', not: 'Kar ve buz, kaygan zemin', seed: 93, len: 2400, grip: .74, sun: [.55, .42, -.5], sunC: mulc('#ffe2c4', 2.15), zen: mulc('#4c86cf', .8), hor: mulc('#d9e6f5', .85), gnd: mulc('#a9bfdc', .4), fog: mulc('#d2e0f0', .85), fogP: [.0030, .95], g1: hex('#dfe8f2'), g2: hex('#eef4fb'), rk: hex('#6d7078'), so: hex('#cdd8e6'), rd: hex('#c4d0de'), dust: [.85, .9, .97], cl: .46, mt: 1.8, mtC: mulc('#8aa3c4', .8), hill: 40, veg: 'kar', snow: 1, wet: 0, head: 0, renk: '#3b86c8' },
-  { id: 'toros', mist: 0.3, rip: 0, pist: 1, beam: 1, ad: 'Toros Gece Pisti', yer: 'Toroslar', not: 'Işıklı gece pisti, asfalt', seed: 137, len: 2600, grip: 1.1, sun: [-.45, .5, .6], sunC: mulc('#a8c4ff', .8), zen: mulc('#16306e', 1.05), hor: mulc('#4a6cb0', 1.0), gnd: mulc('#46546e', .5), fog: mulc('#2c4678', .6), fogP: [.0034, .95], g1: hex('#5d6e34'), g2: hex('#8a8248'), rk: hex('#9a8f80'), so: hex('#94714e'), rd: hex('#6a6f78'), dust: [.5, .52, .57], cl: .4, mt: 1.6, mtC: mulc('#101a34', .4), hill: 44, veg: 'toros', snow: 0, wet: 0, head: 1, renk: '#4a4fb0' }
+  { id: 'kapadokya', beam: .14, mist: 0.06, rip: 1, ad: 'Peri Bacaları', yer: 'Kapadokya', not: 'Kuru toprak', seed: 21, len: 2300, grip: 1.0, sun: [.62, .30, .62], sunC: mulc('#ffc08a', 3.1), zen: mulc('#4a78b8', .75), hor: mulc('#ffc79a', .85), gnd: mulc('#b08058', .32), fog: mulc('#f2b489', .85), fogP: [.0021, .93], g1: hex('#94875e'), g2: hex('#b89a70'), rk: hex('#d8b48c'), so: hex('#c79a6a'), rd: hex('#c9a07a'), dust: [.72, .5, .32], cl: .5, mt: 1, mtC: mulc('#a8745c', .7), hill: 26, veg: 'bozkir', snow: 0, wet: 0, head: 0, renk: '#e2703a' },
+  { id: 'kackar', beam: .34, mist: 0.2, rip: 0, ad: 'Yayla Yolu', yer: 'Kaçkarlar', not: 'Islak çakıl', seed: 58, len: 2500, grip: .92, sun: [-.5, .62, .45], sunC: mulc('#fff0d2', 2.9), zen: mulc('#3f7cc4', .8), hor: mulc('#cfe3ea', .82), gnd: mulc('#54683c', .3), fog: mulc('#c3d8de', .8), fogP: [.0026, .95], g1: hex('#4f7a2c'), g2: hex('#86a044'), rk: hex('#7d7a70'), so: hex('#7d6244'), rd: hex('#8c7a62'), dust: [.4, .33, .25], cl: .56, mt: 1.7, mtC: mulc('#3f5e4a', .6), hill: 46, veg: 'orman', snow: 0, wet: 1, head: 0, renk: '#3f8f4a' },
+  { id: 'uludag', beam: .24, mist: 0.16, rip: 0.8, ad: 'Beyaz Zirve', yer: 'Uludağ', not: 'Kar ve buz', seed: 93, len: 2400, grip: .74, sun: [.55, .42, -.5], sunC: mulc('#ffe2c4', 2.15), zen: mulc('#4c86cf', .8), hor: mulc('#d9e6f5', .85), gnd: mulc('#a9bfdc', .4), fog: mulc('#d2e0f0', .85), fogP: [.0030, .95], g1: hex('#dfe8f2'), g2: hex('#eef4fb'), rk: hex('#6d7078'), so: hex('#cdd8e6'), rd: hex('#c4d0de'), dust: [.85, .9, .97], cl: .46, mt: 1.8, mtC: mulc('#8aa3c4', .8), hill: 40, veg: 'kar', snow: 1, wet: 0, head: 0, renk: '#3b86c8' },
+  { id: 'toros', mist: 0.14, rip: 0, pist: 1, beam: 1, ad: 'Toros Gece Pisti', yer: 'Toroslar', not: 'Gece, asfalt', seed: 137, len: 2600, grip: 1.1, sun: [-.45, .5, .6], sunC: mulc('#a8c4ff', .8), zen: mulc('#16306e', 1.05), hor: mulc('#4a6cb0', 1.0), gnd: mulc('#46546e', .5), fog: mulc('#2c4678', .6), fogP: [.0034, .95], g1: hex('#5d6e34'), g2: hex('#8a8248'), rk: hex('#9a8f80'), so: hex('#94714e'), rd: hex('#6a6f78'), dust: [.5, .52, .57], cl: .4, mt: 1.6, mtC: mulc('#101a34', .4), hill: 44, veg: 'toros', snow: 0, wet: 0, head: 1, renk: '#4a4fb0' },
+  { id: 'yedigoller', beam: .2, mist: .16, rip: 0, guz: 1, ad: 'Sonbahar Yolu', yer: 'Yedigöller', not: 'Sarı yapraklar', seed: 211, len: 2500, grip: .97, sun: [.55, .44, -.42], sunC: mulc('#ffd9a4', 2.9), zen: mulc('#5a8cc8', .8), hor: mulc('#f2dcc0', .85), gnd: mulc('#7a5a34', .32), fog: mulc('#e6cfae', .82), fogP: [.0024, .94], g1: hex('#8a7434'), g2: hex('#a8683a'), rk: hex('#7f776c'), so: hex('#7a5636'), rd: hex('#957252'), dust: [.5, .37, .24], cl: .48, mt: 1.5, mtC: mulc('#8a5a38', .6), hill: 40, veg: 'orman', snow: 0, wet: 0, head: 0, renk: '#d0791c' },
+  { id: 'tuzgolu', beam: .1, mist: .05, rip: .35, fast: 1, dc: '#e4e2dc', ad: 'Beyaz Düzlük', yer: 'Tuz Gölü', not: 'Son sürat', seed: 305, len: 3000, grip: 1.02, sun: [-.5, .4, .55], sunC: mulc('#ffe9d2', 2.0), zen: mulc('#3f86d6', .85), hor: mulc('#f0d8dc', .85), gnd: mulc('#c9c2c0', .4), fog: mulc('#ecd9dc', .84), fogP: [.0014, .95], g1: hex('#d2cdc8'), g2: hex('#dfd6d4'), rk: hex('#b8aca6'), so: hex('#c9c2bc'), rd: hex('#b3aaa4'), dust: [.8, .77, .76], cl: .5, mt: .7, mtC: mulc('#9a86a4', .8), hill: 3, veg: 'tuz', snow: 0, wet: .85, head: 0, renk: '#e08aa0' },
+  { id: 'ege', beam: .12, mist: .05, rip: 0, deniz: 1, ad: 'Sahil Yolu', yer: 'Ege', not: 'Deniz kenarı', seed: 418, len: 2500, grip: 1.03, sun: [.5, .58, .45], sunC: mulc('#fff2da', 2.35), zen: mulc('#2f7ed0', .85), hor: mulc('#bfe2f0', .88), gnd: mulc('#8a7c58', .34), fog: mulc('#bfdfea', .82), fogP: [.0016, .94], g1: hex('#6c7a40'), g2: hex('#998e58'), rk: hex('#cbb89a'), so: hex('#c2a27a'), rd: hex('#b89c78'), dust: [.68, .56, .42], cl: .36, mt: 1.1, mtC: mulc('#6a86a0', .7), hill: 30, veg: 'sahil', snow: 0, wet: 0, head: 0, renk: '#1f9ac0' }
 ];
 STAGES.forEach(s => { s.sun = V.norm(s.sun); });
 const DS = 2, RAD = [0, 13, 22, 36, 58, 92, 150];
@@ -16,9 +19,9 @@ function makeTrack(st) {
   const R = rng(st.seed), n = Math.round(st.len / DS) + 1, K = new Float32Array(n), notes = [];
   let i = 45, h = 0, last = 1;
   while (i < n - 60) {
-    const straight = R() < .25 ? 40 + R() * 50 : 8 + R() * 22; i += Math.round(straight / DS);
+    const straight = st.fast ? 40 + R() * 110 : R() < .25 ? 40 + R() * 50 : 8 + R() * 22; i += Math.round(straight / DS);
     let dir = h > .75 ? 1 : h < -.75 ? -1 : (R() < .68 ? -last : last); // dir +1 = sağ
-    const w = R(); const sev = w < .12 ? 1 : w < .3 ? 2 : w < .52 ? 3 : w < .72 ? 4 : w < .88 ? 5 : 6;
+    const w = R(); const sev = st.fast ? (w < .08 ? 3 : w < .3 ? 4 : w < .65 ? 5 : 6) : w < .12 ? 1 : w < .3 ? 2 : w < .52 ? 3 : w < .72 ? 4 : w < .88 ? 5 : 6;
     const rad = RAD[sev]; let ang = [0, 2.3, 1.6, 1.15, .85, .6, .42][sev] * (.8 + .4 * R());
     const lim = 1.36; ang = Math.min(ang, dir > 0 ? h + lim : lim - h); if (ang < .28) { last = -last; continue; }
     const len = Math.max(3, Math.round(ang * rad / DS)); if (i + len > n - 45) break;
@@ -69,11 +72,12 @@ function buildWorld(st) {
     }
   }
   const sd = st.seed * 13.7;
+  const sea = st.deniz ? Math.min(...T.y) - 5 : -1e5; W.sea = sea;
   const natural = (x, z) => {
     const i = T.zi(z), off = x - T.sx[i], ao = Math.abs(off), side = vnoise(z / 210, sd) - .5;
     let h = T.sy[i] + side * Math.sign(off) * smooth(4, 90, ao) * st.hill * 1.1;
-    h += (fbm(x / 95 + sd, z / 95, 4) - .47) * st.hill * smooth(0, 70, ao + 8) * 1.3 + (fbm(x / 22, z / 22 + sd, 2) - .37) * 4;
-    h += smooth(110, 420, ao) * (fbm(x / 260 + 3, z / 260 + sd, 3) - .25) * st.hill * 3.2; return h;
+    h += (fbm(x / 95 + sd, z / 95, 4) - .47) * st.hill * smooth(0, 70, ao + 8) * 1.3 + (fbm(x / 22, z / 22 + sd, 2) - .37) * (st.fast ? .5 : 4);
+    h += smooth(110, 420, ao) * (fbm(x / 260 + 3, z / 260 + sd, 3) - .25) * st.hill * 3.2; if (st.deniz) { if (off > 0) { const c = 20 + 26 * vnoise(z / 90, sd + 5); h = lerp(h, sea - 7, smooth(c, c + 42, off)); if (off > 300) { const isl = smooth(.6, .72, fbm(x / 170, z / 170 + sd, 2)); h += isl * 44; } } else h = Math.max(h, sea + 3) + smooth(10, 160, ao) * 16; } return h;
   };
   for (let q = 0; q < nz; q++) for (let p = 0; p < nx; p++) {
     const k = q * nx + p, d = Math.sqrt(ds[k]); let h; const x = x0 + p * CELL, z = z0 + q * CELL;
@@ -113,22 +117,23 @@ function buildWorld(st) {
   const ob = (x, z, r, soft) => { const k = (x >> 4) + ',' + (z >> 4); if (!W.obs.has(k)) W.obs.set(k, []); W.obs.get(k).push([x, z, r, soft || 0]); };
   const at = (i, u) => [T.x[i] - T.tz[i] * u, T.z[i] + T.tx[i] * u];
   const slope = (x, z) => Math.hypot(W.hAt(x + 3, z) - W.hAt(x - 3, z), W.hAt(x, z + 3) - W.hAt(x, z - 3)) / 6;
-  const veg = st.veg, dens = { bozkir: 1.1, orman: 7.5, kar: 5.5, toros: 5 }[veg];
+  const veg = st.veg, dens = { bozkir: 1.1, orman: 7.5, kar: 5.5, toros: 5, tuz: 0, sahil: 2.6 }[veg];
   for (let i = 0; i < T.n; i++) {
     const near0 = i < 26 || i > T.n - 34;
     for (let c = 0; c < dens; c++) {
-      if (dens < 2 && R() > .75) continue; const e = R(), off = (9 + (e * e) * 170) * (R() < .5 ? -1 : 1), [x, z] = at(i, off), d = W.dAt(x, z), sl = slope(x, z); if (d < (st.pist ? 13 : 8.2) || (near0 && d < 16) || sl > .95) continue;
+      if (dens < 2 && R() > .75) continue; const e = R(), off = (9 + (e * e) * 170) * (R() < .5 ? -1 : 1), [x, z] = at(i, off), d = W.dAt(x, z), sl = slope(x, z); if (d < (st.pist ? 13 : st.guz || st.deniz ? 11.5 : 8.2) || (near0 && d < 16) || sl > .95) continue;
       if (fbm(x / 60, z / 60 + 9, 2) < .3 && veg !== 'bozkir' && d < 60) continue;
-      const y = W.hAt(x, z) - .25, r = R();
+      const y = W.hAt(x, z) - .25, r = R(); if (y < sea + 1.2) continue;
       if (veg === 'bozkir') { if (r < .55) { put('bush', i, x, y + .15, z, 1.1 + R() * 1.5, R() * 6, R(), 0, 1.2); } else if (r < .72) { put('leaf', i, x, y, z, 5 + R() * 4, R() * 6, R(), 0); ob(x, z, .45); } }
-      else if (veg === 'orman' && r < .24) { put('leaf', i, x, y, z, 7 + R() * 5, R() * 6, R(), R() < .5 ? 0 : 1); ob(x, z, .45); }
+      else if (veg === 'sahil') { if (r < .4) put('bush', i, x, y + .1, z, 1 + R() * 1.6, R() * 6, R(), 0, 1.3); else if (r < .74) { put('leaf', i, x, y, z, 4.5 + R() * 3, R() * 6, R(), 0, 1.15); ob(x, z, .45); } else { put('pine', i, x, y, z, 7 + R() * 5, R() * 6, R(), 0, 1.25); ob(x, z, .45); } }
+      else if (veg === 'orman' && r < (st.guz ? .8 : .24)) { put('leaf', i, x, y, z, 7 + R() * 5, R() * 6, R(), R() < .5 ? 0 : 1); ob(x, z, .45); }
       else { put('pine', i, x, y, z, (veg === 'orman' ? 10 : 8) + R() * 8, R() * 6, R(), R() < .5 ? 0 : 1, .9 + R() * .3); if (d < 40) ob(x, z, .45); }
     }
-    for (let c = 0; c < (veg === 'kar' ? 1 : 6); c++) { const off = (5.4 + R() * R() * 24) * (R() < .5 ? -1 : 1), [x, z] = at(i, off), d = W.dAt(x, z); if (d < (st.pist ? 9 : 5)) continue; put('grass', i, x, W.hAt(x, z) + (d < 7.5 ? .05 : -.04), z, .35 + R() * (veg === 'orman' ? .65 : .5), R() * 6, R(), R() < .3 ? 1 : 0, 1.5); }
+    for (let c = 0; c < (veg === 'kar' ? 1 : veg === 'tuz' ? 0 : 6); c++) { const off = (5.4 + R() * R() * 24) * (R() < .5 ? -1 : 1), [x, z] = at(i, off), d = W.dAt(x, z); if (d < (st.pist ? 9 : 5)) continue; put('grass', i, x, W.hAt(x, z) + (d < 7.5 ? .05 : -.04), z, .35 + R() * (veg === 'orman' ? .65 : .5), R() * 6, R(), R() < .3 ? 1 : 0, 1.5); }
     if (R() < .22) { const off = (9 + R() * R() * 90) * (R() < .5 ? -1 : 1), [x, z] = at(i, off), d = W.dAt(x, z), s = .4 + R() * R() * 2.6; if (d > 8 + s) { put('rock', i, x, W.hAt(x, z) - s * .25, z, s, R() * 6, R(), 0, 1 + R() * .4); if (d < 40) ob(x, z, s * .95); } }
     if (!st.pist && R() < .3) { const off = (4.9 + R() * 2) * (R() < .5 ? -1 : 1), [x, z] = at(i, off); put('rock', i, x, W.hAt(x, z) + .2, z, .1 + R() * .16, R() * 6, R(), 0, 1.2); }
     if (veg === 'bozkir' && R() < .2) { const off = (17 + R() * 110) * (R() < .5 ? -1 : 1), [x, z] = at(i, off), d = W.dAt(x, z), s = 6 + R() * 12, wd = .8 + R() * .5; if (d > 7 + s * .4) { put(R() < .5 ? 'chim' : 'chim2', i, x, W.hAt(x, z) - 1, z, s, R() * 6, R(), 0, wd); if (d < 45) ob(x, z, s * .24 * wd); } }
-    if (R() < .012 && !near0) { const off = (24 + R() * 40) * (R() < .5 ? -1 : 1), [x, z] = at(i, off); if (W.dAt(x, z) > 20 && slope(x, z) < .45) { put('house', i, x, W.hAt(x, z) - .5, z, 1, Math.atan2(T.tx[i], T.tz[i]) + (R() - .5), R(), 0); ob(x, z, 4.6); } }
+    if (R() < (st.deniz ? .06 : st.fast ? 0 : .012) && !near0) { const off = (24 + R() * 40) * (R() < .5 ? -1 : 1), [x, z] = at(i, off); if (W.dAt(x, z) > 20 && slope(x, z) < .45) { if (W.hAt(x, z) > sea + 2) put(st.deniz ? 'houseE' : 'house', i, x, W.hAt(x, z) - .5, z, 1, Math.atan2(T.tx[i], T.tz[i]) + (R() - .5), R(), 0); ob(x, z, 4.6); } }
     if (veg === 'bozkir' && i % 38 === 9) { const [x, z] = at(i, (R() - .5) * 520); put('ball', i, x, T.y[i] + 60 + R() * 75, z, 8 + R() * 4, R() * 6, R()); }
   }
   // virajlar: oklar, seyirci, saman
@@ -188,10 +193,10 @@ function foliageAtlas(st) {
     const X = 640 + v * 256; g.strokeStyle = v && st.veg === 'orman' ? '#8d8a80' : '#4a382a'; g.lineWidth = 13; g.beginPath(); g.moveTo(X, 511); g.quadraticCurveTo(X + 8, 380, X, 260); g.stroke();
     g.lineWidth = 5; for (let k = 0; k < 9; k++) { const y = 390 - k * 22, d = (k % 2 ? 1 : -1) * (40 + 40 * R()); g.beginPath(); g.moveTo(X, y); g.quadraticCurveTo(X + d * .5, y - 40, X + d, y - 80 - 30 * R()); g.stroke(); }
     const bl = []; for (let k = 0; k < 24; k++) { const a = R() * 6.28, r = Math.sqrt(R()); bl.push([X + Math.cos(a) * r * 78, 180 + Math.sin(a) * r * 128, 26 + 22 * R()]); } bl.sort((a, b) => b[1] - a[1]);
-    for (const [bx, by, br] of bl) for (let q = 0; q < 210; q++) { const a = R() * 6.28, r = Math.sqrt(R()) * br, px = bx + Math.cos(a) * r, py = by + Math.sin(a) * r * .8, li = 13 + 22 * (1 - (py - by + br) / (2 * br)) + 9 * R() + (by < 170 ? 5 : 0); g.fillStyle = st.veg === 'bozkir' ? col(58 + 22 * R(), 26, li + 2) : col(78 + 24 * R(), 36, li); g.save(); g.translate(px, py); g.rotate(R() * 6); g.beginPath(); g.ellipse(0, 0, 4.6, 2.5, 0, 0, 7); g.fill(); g.restore(); }
+    for (const [bx, by, br] of bl) for (let q = 0; q < 210; q++) { const a = R() * 6.28, r = Math.sqrt(R()) * br, px = bx + Math.cos(a) * r, py = by + Math.sin(a) * r * .8, li = 13 + 22 * (1 - (py - by + br) / (2 * br)) + 9 * R() + (by < 170 ? 5 : 0); g.fillStyle = st.veg === 'bozkir' ? col(58 + 22 * R(), 26, li + 2) : (st.guz ? col(v ? 6 + 24 * R() : 28 + 22 * R(), 74, li * 1.1 + 12) : st.veg === 'sahil' ? col(72 + 20 * R(), 20, li + 6) : col(78 + 24 * R(), 36, li)); g.save(); g.translate(px, py); g.rotate(R() * 6); g.beginPath(); g.ellipse(0, 0, 4.6, 2.5, 0, 0, 7); g.fill(); g.restore(); }
   }
   // ot x2: y 512..767 , çalı: 512..767
-  const dry = st.veg === 'bozkir' || st.veg === 'toros';
+  const dry = st.veg === 'bozkir' || st.veg === 'toros' || st.veg === 'sahil' || st.guz;
   for (let v = 0; v < 2; v++) { const X = v * 256; for (let k = 0; k < 150; k++) { const x = X + 40 + R() * 176, h = 90 + R() * 150, b = (R() - .5) * 90; g.strokeStyle = snow ? col(44, 26, 40 + 26 * R()) : dry ? col(38 + 14 * R(), 30, 30 + 26 * R()) : col(78 + 26 * R(), 50, 18 + 24 * R()); g.lineWidth = 2 + 2.6 * R(); g.beginPath(); g.moveTo(x, 767); g.quadraticCurveTo(x, 767 - h * .6, clamp(x + b, X + 6, X + 250), 767 - h); g.stroke(); if (v && !snow && R() < .16) { g.fillStyle = dry ? '#e8d9a0' : ['#fff', '#ffd84a', '#d977c8'][R() * 3 | 0]; g.beginPath(); g.arc(clamp(x + b, X + 8, X + 248), 767 - h, 6, 0, 7); g.fill(); } } }
   for (let q = 0; q < 1500; q++) { const a = R() * 3.14, r = Math.sqrt(R()), px = 640 + Math.cos(a) * r * 112, py = 764 - Math.sin(a) * r * 190; g.fillStyle = dry ? col(58 + 20 * R(), 28, 16 + 22 * R() + (764 - py) * .07) : col(85, 40, 14 + 18 * R()); g.beginPath(); g.ellipse(px, py, 5.5, 3, R() * 6, 0, 7); g.fill(); }
   return texFrom(c, { clamp: 1 });
@@ -211,6 +216,7 @@ function buildObjects() {
   { const m = new Mesh(), w = c4('#d9cdb6'), wd = c4('#6d4a32'); m.box([0, 1.6, 0], [7, 3.2, 5.6], w); m.box([0, .5, 0], [7.25, 1.6, 5.85], c4('#8b8274')); const r = c4('#a8492f'); m.quad([-4, 3, 3.3], [4, 3, 3.3], [4, 5, 0], [-4, 5, 0], r); m.quad([4, 3, -3.3], [-4, 3, -3.3], [-4, 5, 0], [4, 5, 0], r); m.quad([-4, 2.95, 3.3], [-4, 5, 0], [-4, 5, 0], [-4, 2.95, -3.3], r);
     for (const s of [-1, 1]) { const i = m.vert([s * 3.5, 3.2, 2.8], [s, 0, 0], w); m.vert([s * 3.5, 3.2, -2.8], [s, 0, 0], w); m.vert([s * 3.5, 4.75, 0], [s, 0, 0], w); m.tri(i, i + 1, i + 2); }
     m.box([-2, 5, .8], [.6, 1.4, .6], c4('#8b8274')); for (const s of [-1, 1]) { m.box([0, 1.45, s * 2.85], [1, 2.1, .12], wd); for (const x of [-2.2, 2.2]) { m.box([x, 1.95, s * 2.83], [1.15, 1.15, .1], wd); m.box([x, 1.95, s * 2.87], [.9, .9, .1], [1, .72, .32, 3]); } } OBJ.house = { ...m.done(), gr: .5 }; }
+  { const m = new Mesh(), w = c4('#f4f1ea'), bl = c4('#1d62b4'); m.box([0, 1.7, 0], [6.4, 3.4, 5.4], w); m.box([0, 3.5, 0], [6.7, .3, 5.7], w); m.box([1.5, 4.5, -.6], [3, 2, 3.6], w); m.box([1.5, 5.6, -.6], [3.2, .2, 3.8], w); m.box([-3.6, .5, 1.2], [1.6, 1, 2.6], w); for (const s of [-1, 1]) { m.box([-.6, 1.35, s * 2.74], [1.05, 2.1, .12], bl); for (const x of [-2.2, 1.7]) { m.box([x, 1.95, s * 2.74], [1.1, 1.1, .1], bl); m.box([x, 1.95, s * 2.78], [.74, .84, .08], c4('#23323c')); } } for (const s of [-1, 1]) m.box([s * 3.24, 1.9, .4], [.1, 1.1, 1], bl); m.box([-1.2, 2.75, 3.3], [3.2, .1, 1.3], bl); OBJ.houseE = { ...m.done(), gr: .25 }; }
   { const m = new Mesh(), sk = c4('#c58f6c'), sh = [.6, .6, .6, 1], pn = c4('#2c3444'); m.box([-.09, .42, 0], [.14, .84, .17], pn); m.box([.09, .42, 0], [.14, .84, .17], pn); m.box([0, 1.12, 0], [.4, .6, .24], sh, .86); m.lathe([[.01, 1.44], [.09, 1.47], [.115, 1.57], [.09, 1.68], [.01, 1.72]], 8, [0, 0, 0], sk); m.lathe([[.118, 1.6], [.1, 1.7], [.01, 1.75]], 8, [0, 0, -.01], c4('#2a2019')); for (const s of [-1, 1]) { m.box([s * .27, 1.52, .03], [.1, .5, .11], [.6, .6, .6, 2]); m.box([s * .27, 1.8, .03], [.08, .1, .08], [...sk.slice(0, 3), 0]); } OBJ.man = { ...m.done(), kind: 1 }; }
   { const m = new Mesh(); m.box([0, .5, 0], [.07, 1, .07], c4('#e8e4da')); for (let k = 0; k < 8; k++) m.box([0, .82, -1.75 + k * .5], [.012, .1, .5], k % 2 ? c4('#f4f1ea') : c4('#e0301e')); OBJ.tape = { ...m.done(), gr: 0 }; }
   { const m = new Mesh(); m.lathe([[.01, -.6], [.6, -.6], [.62, 0], [.6, .6], [.01, .6]], 16, [0, .62, 0], c4('#c9a04c'), { ax: 'x' }); OBJ.hay = { ...m.done(), gr: 1 }; }

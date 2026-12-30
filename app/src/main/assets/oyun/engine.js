@@ -285,6 +285,12 @@ void main(){ vec3 d=normalize(mat3(uIV)*vec3((q+uOf)*uTan,-1.)); vec3 c=skyc(d);
   P.wea = prog(`in vec4 aP;uniform mat4 uVP;uniform vec3 uCam2,uFall;uniform float uTime2,uSz,uNr;out float a;void main(){vec3 b=vec3(26.,16.,26.);vec3 q=aP.xyz*b+uFall*uTime2*(.7+.6*aP.w)+vec3(sin(uTime2+aP.w*30.),0.,cos(uTime2*.8+aP.w*50.))*.5;q=mod(q-uCam2+b*.5,b)-b*.5+uCam2;gl_Position=uVP*vec4(q,1.);float w=gl_Position.w;gl_PointSize=clamp(uSz*(.5+aP.w)/w,1.,14.);a=smoothstep(13.,8.,length(q-uCam2))*smoothstep(.4+uNr,1.5+uNr,w);}`,
     `in float a;uniform vec4 uCol;out vec4 o;void main(){float r=length(gl_PointCoord-.5);float k=smoothstep(.5,.15,r)*a*uCol.a;o=vec4(uCol.rgb*k,k);}`, ['aP']);
 
+  /* deniz */
+  P.sea = prog(`in vec2 aP;uniform mat4 uVP;uniform vec3 uCe;out vec3 p;void main(){vec2 q=aP*abs(aP)*1500.;p=vec3(uCe.x+q.x,uCe.y,uCe.z+q.y);gl_Position=uVP*vec4(p,1.);}`, LIGHT + `in vec3 p;out vec4 o;void main(){ vec3 v=uCam-p; float d=length(v); v/=d; vec2 q=p.xz; float f=exp(-d*.006);
+  vec2 a=q*.021+uTime*vec2(.006,.004),b=q*.083-uTime*vec2(.009,-.012); float e=.04; vec2 n=vec2(texture(uNoi,a+vec2(e,0)).r-texture(uNoi,a-vec2(e,0)).r,texture(uNoi,a+vec2(0,e)).r-texture(uNoi,a-vec2(0,e)).r)*.5+vec2(texture(uNoi,b+vec2(e,0)).a-texture(uNoi,b-vec2(e,0)).a,texture(uNoi,b+vec2(0,e)).a-texture(uNoi,b-vec2(0,e)).a)*.42*f;
+  vec3 N=normalize(vec3(-n.x,1.,-n.y)); float F=.03+.97*pow(1.-max(dot(N,v),0.),5.); vec3 R=reflect(-v,N); R.y=abs(R.y); float big=texture(uNoi,q*.0016).r; vec3 deep=mix(vec3(.004,.10,.17),vec3(.02,.30,.33),smoothstep(.35,.7,big)); vec3 c=deep*(uSunC*.42*clouds(p)+amb(vec3(0,1,0))*.8); c=mix(c,skyc(R),clamp(F,0.,1.)*.85);
+  float g=pow(max(dot(R,uSun),0.),220.); c+=uSunC*g*2.2; float w=texture(uNoi,b*1.7).b*texture(uNoi,a*2.3).r; c+=vec3(.8)*smoothstep(.42,.5,w)*.35*f; o=vec4(tone(fogit(c,p)),1.); }`, ['aP']);
+
   /* hacimsel ışık hüzmesi */
   P.vol = prog(`in vec3 aP;uniform mat4 uVP,uM;uniform vec3 uDm;out vec3 p,n;out float z;void main(){float r=mix(uDm.x,uDm.y,aP.z);vec4 w=uM*vec4(aP.xy*r,aP.z*uDm.z,1.);p=w.xyz;n=mat3(uM)*vec3(aP.xy*uDm.z,-(uDm.y-uDm.x));z=aP.z;gl_Position=uVP*w;}`,
     LIGHT + `in vec3 p,n;in float z;out vec4 o;uniform vec4 uCo;uniform vec3 uDr;void main(){ vec3 v=p-uCam; float d=length(v); v/=d; float f=abs(dot(normalize(n),v)); float al=max(dot(v,uDr),0.); float a=(f*f*.6+.08+.36*al*al*al)*pow(1.-z,1.45)*smoothstep(0.,.025,z);

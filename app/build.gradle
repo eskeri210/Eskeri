@@ -8,13 +8,27 @@ android {
         applicationId "com.tozralli.oyun"   // Play'e ilk yüklemeden sonra DEĞİŞTİRME
         minSdk 26
         targetSdk 36
-        versionCode 1
-        versionName "1.0"
+        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())
+        versionName "1.1"
+    }
+
+    signingConfigs {
+        yayin {
+            def yol = System.getenv("KEYSTORE_FILE")
+            if (yol) {
+                storeFile file(yol)
+                storePassword System.getenv("KEYSTORE_PASS")
+                keyAlias "tozralli"
+                keyPassword System.getenv("KEYSTORE_PASS")
+            }
+        }
     }
 
     buildTypes {
-        release { minifyEnabled false }
+        release {
+            minifyEnabled false
+            if (System.getenv("KEYSTORE_FILE")) signingConfig signingConfigs.yayin
+        }
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
-    bundle { language { enableSplit = false } }
 }

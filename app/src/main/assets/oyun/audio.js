@@ -35,4 +35,3 @@ function musicTick() {
     if (s % 4 !== 0) tone(mt(r - 12), .15, .3, 'sawtooth', t, AU.mus); if (bar > 1) tone(mt(r + 12 + ar[s]), .2, .075, 'square', t, AU.mus); if (s === 0) for (const k of [0, r === 45 ? 3 : 4, 7]) tone(mt(r + 12 + k), 1.7, .06, 'sawtooth', t, AU.mus);
   }
 }
-function say(t) { if (!SV.set.kopilot || !SV.set.ses ) return; if (window.TozAndroid) { try { TozAndroid.say(t); } catch (e) { } return; } if (!window.speechSynthesis) return; try { const u = new SpeechSynthesisUtterance(t); u.lang = 'tr-TR'; u.rate = 1.35; const v = speechSynthesis.getVoices().find(x => /^tr/i.test(x.lang)); if (!v && speechSynthesis.getVoices().length) return; if (v) u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { } }

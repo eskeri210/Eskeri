@@ -3,8 +3,12 @@
 const CARS = [
   { id: 'bozkir', ad: 'Bozkır 86', not: 'Eski toprak. Arkadan itişli, yan gitmeyi sever.', fiyat: 0, pow: 165, grip: 1.0, slide: 1.25, st: [55, 58, 90], L: 4.24, W: 1.66, H: 1.36, belt: .86, hood: .84, deck: .88, R: .31, wb: 2.46, zo: 0, ws: [.92, .34], rw: [-1.42, -.9], hatch: 0, flare: .06, wing: 0, liv: 0, round: .8, renk: 0 },
   { id: 'yildirim', ad: 'Yıldırım GT', not: 'Hafif ve çevik. Dar virajların arabası.', fiyat: 6500, pow: 205, grip: 1.09, slide: 1, st: [72, 78, 68], L: 3.95, W: 1.72, H: 1.4, belt: .9, hood: .86, deck: .93, R: .32, wb: 2.5, zo: .02, ws: [1.12, .32], rw: [-1.86, -1.38], hatch: 1, flare: .085, wing: 1, liv: 1, round: .8, renk: 2 },
-  { id: 'poyraz', ad: 'Poyraz R1', not: 'Dört çeker canavar. En hızlısı bu.', fiyat: 18000, pow: 255, grip: 1.17, slide: .9, st: [95, 92, 55], L: 4.12, W: 1.84, H: 1.36, belt: .88, hood: .83, deck: .92, R: .335, wb: 2.56, zo: .02, ws: [1.18, .3], rw: [-1.9, -1.35], hatch: 1, flare: .125, wing: 2, liv: 2, round: 1, renk: 1 }
+  { id: 'poyraz', ad: 'Poyraz R1', not: 'Dört çeker canavar. En hızlısı bu.', fiyat: 18000, pow: 255, grip: 1.17, slide: .9, st: [95, 92, 55], L: 4.12, W: 1.84, H: 1.36, belt: .88, hood: .83, deck: .92, R: .335, wb: 2.56, zo: .02, ws: [1.18, .3], rw: [-1.9, -1.35], hatch: 1, flare: .125, wing: 2, liv: 2, round: 1, renk: 1 },
+  { id: 'minik', ad: 'Minik 44', not: 'Küçücük ama inatçı. Her delikten geçer.', fiyat: 3500, pow: 150, grip: 1.06, slide: 1.1, st: [50, 72, 74], L: 3.3, W: 1.5, H: 1.38, belt: .86, hood: .8, deck: .84, R: .28, wb: 2.06, zo: 0, ws: [.84, .34], rw: [-1.42, -.86], hatch: 1, flare: .055, wing: 0, liv: 3, round: 1.25, renk: 4 },
+  { id: 'karaca', ad: 'Karaca 4x4', not: 'Yüksek pikap. Arazide kimse tutamaz.', fiyat: 11000, pow: 225, grip: 1.13, slide: 1.05, st: [74, 84, 70], L: 4.85, W: 1.9, H: 1.74, belt: 1.1, hood: 1.04, deck: 1.02, R: .41, wb: 3.02, zo: .04, ws: [1.02, .5], rw: [-.66, -.46], hatch: 0, flare: .11, wing: 0, liv: 1, round: .7, renk: 3, kasa: 1, arazi: 1 },
+  { id: 'simsek', ad: 'Şimşek V8', not: 'Alçak, geniş, gürültülü. Usta işi.', fiyat: 26000, pow: 295, grip: 1.13, slide: 1.25, st: [100, 86, 88], L: 4.55, W: 1.88, H: 1.25, belt: .84, hood: .83, deck: .87, R: .34, wb: 2.72, zo: .04, ws: [.84, .14], rw: [-1.72, -.72], hatch: 0, flare: .11, wing: 1, liv: 0, round: 1, renk: 5 }
 ];
+const RCARS = [['poyraz', 'yildirim', 'bozkir'], ['poyraz', 'karaca', 'bozkir'], ['karaca', 'yildirim', 'minik'], ['simsek', 'poyraz', 'yildirim'], ['karaca', 'poyraz', 'minik'], ['simsek', 'yildirim', 'bozkir'], ['poyraz', 'simsek', 'minik']];
 const PAINTS = [['Ateş', '#d6200f', '#f5f2ea'], ['Gece mavisi', '#0c2f86', '#ffd21f'], ['Beyaz', '#eeeae0', '#e23a12'], ['Çam', '#0d5a3a', '#f2ead4'], ['Turuncu', '#f06a0a', '#14202a'], ['Kömür', '#1c2226', '#ff4a1c']];
 function decalTex(plate) {
   const c = document.createElement('canvas'), Q = plate ? 2 : 1; c.width = c.height = 512 * Q; const g = c.getContext('2d'); g.scale(Q, Q);
@@ -61,10 +65,12 @@ function buildCar(C) {
   // kaput: kanal ve sigorta
   const hy = z => top(z) + .03; for (const s of [-1, 1]) box([s * .3, hy(zB + .35), zB + .35], [.24, .025, .2], 1);
   { const a = zB + .12, b = hl - .28, y = z => top(z) + .032; if (C.liv !== 0) dec(UVB, [.26, y(b), b], [-.26, y(b), b], [-.26, y(b - .16), b - .16], [.26, y(b - .16), b - .16]); }
+  // pikap kasası
+  if (C.kasa) { const z0 = -hl + .14, z1 = C.rw[0] - .04, zc = (z0 + z1) / 2, l = z1 - z0, y = C.deck; m.box([0, y + .045, zc], [C.W * .8, .03, l], mt(1)); for (const s of [-1, 1]) m.box([s * C.W * .41, y + .1, zc], [.07, .14, l], mt(0)); m.box([0, y + .1, z0], [C.W * .84, .14, .07], mt(0)); for (const s of [-1, 1]) { m.box([s * .42, y + .34, z1 - .1], [.05, .6, .05], mt(1)); } m.box([0, y + .64, z1 - .1], [.9, .05, .05], mt(1)); m.lathe([[.2, -.1], [.33, -.1], [.36, 0], [.33, .1], [.2, .1]].reverse(), 20, [0, y + .2, zc - .1], mt(6)); }
   // tavan
   box([0, C.H + .055, zB2 - .16], [.3, .08, .3], 0, .8); box([0, C.H + .055, zB2 - .005], [.24, .05, .012], 1); cyl([.32, C.H + .2, zA2 + .2], .006, .4, 1, 'y', 5);
   // arka
-  const B = -hl, ty = C.id === 'bozkir' ? .66 : .72; for (const s of [-1, 1]) { box([s * hw * .72, ty, B - .003], [hw * .36, C.hatch ? .17 : .12, .03], 5); box([s * hw * .47, ty, B - .003], [hw * .1, .1, .03], 4 === 4 ? 3 : 3); }
+  const B = -hl, ty = C.id === 'bozkir' ? .66 : C.belt - .18; for (const s of [-1, 1]) { box([s * hw * .72, ty, B - .003], [hw * .36, C.hatch ? .17 : .12, .03], 5); box([s * hw * .47, ty, B - .003], [hw * .1, .1, .03], 4 === 4 ? 3 : 3); }
   dec(UVP, [.25, .435, B - .05], [-.25, .435, B - .05], [-.25, .685, B - .034], [.25, .685, B - .034]); box([0, .36, B + .01], [C.W * .86, .16, .1], C.id === 'bozkir' ? 3 : 1); { const exh = C.exh === undefined ? C.wing : C.exh, ex = C.W * .25, tip = (x, y, r, l) => { m.lathe([[r * .8, -.02], [r * .82, -l], [r, -l], [r * 1.02, -l * .5], [r * .94, .0]].map(e => [e[0], e[1]]), 18, [x, y, B], mt(3), { ax: 'z' }); m.lathe([[.002, -l + .035], [r * .84, -l + .035]], 14, [x, y, B], mt(1), { ax: 'z' }); }; tip(ex, .28, exh ? .062 : .05, .15); if (exh > 1) tip(ex - .15, .28, .062, .15); else if (!exh) tip(ex - .125, .28, .05, .15); m.lathe([[.01, -.42], [.105, -.4], [.105, .0], [.01, .02]].reverse(), 14, [ex - .06, .27, B + .5], mt(3), { ax: 'z' }); m.lathe([[.035, -.9], [.035, .1]].reverse(), 10, [ex - .06, .24, B + 1.4], mt(3), { ax: 'z' }); }
   // difüzör, çeki halkası, tampon köşeleri
   for (let k = -2; k <= 2; k++) box([k * .13 - .14, .26, B + .07], [.014, .13, .22], 1); for (const e of [-1, 1]) m.lathe([[.028, -.008], [.045, -.008], [.045, .008], [.028, .008], [.028, -.008]], 14, [-hw * .55, .33, e * (hl + .035)], mt(8), { ax: 'x' });
@@ -96,7 +102,7 @@ function stepCar(c, inp, dt, W) {
     const beta = Math.atan2(vR, Math.max(v, 3)); tw += beta * (inp.hb ? .45 : 1 + v * .035) * (Math.abs(beta) > .55 ? 2 : 1) / C.slide; c.w += (tw - c.w) * Math.min(1, dt * (pl ? 13 : inp.hb ? 7 : 6));
     let a = 0; c.brk = 0; if (inp.br > 0) { if (vF > 1.2) { a -= G * .95 * (C.brakeK || 1) * inp.br; c.brk = 1; } else a -= 5 * inp.br * (vF > -9 ? 1 : 0); }
     if (inp.th > 0) a += vF < -1 ? G * .9 : Math.min(C.pow / Math.max(v, 7), G * .82) * inp.th; if (inp.hb) { a -= Math.sign(vF) * G * .38; c.brk = 1; }
-    a -= Math.sign(vF) * (.35 + .0021 * v * v + (off ? 1.6 + v * .055 : 0)); const sl = Math.sin(c.gp || 0) * 9.8; a -= sl * .8; let nv = vF + a * dt; if (inp.th === 0 && inp.br === 0 && Math.abs(nv) < .15) nv = 0; vF = nv;
+    a -= Math.sign(vF) * (.35 + .0021 * v * v + (off ? (1.6 + v * .055) * (C.arazi ? .45 : 1) : 0)); const sl = Math.sin(c.gp || 0) * 9.8; a -= sl * .8; let nv = vF + a * dt; if (inp.th === 0 && inp.br === 0 && Math.abs(nv) < .15) nv = 0; vF = nv;
     const GL = G * (pl ? 1.28 : 1) * (inp.hb ? .5 : 1) * (1 - .22 * inp.th * (C.slide - .1)); vR += clamp(-vR * 9 * dt, -GL * dt, GL * dt); vF -= Math.abs(vR) * .22 * dt * Math.sign(vF);
     c.bpT = -a * .0062; c.brT = c.w * vF * .0052;
   } else { c.w *= 1 - dt * .4; c.bpT = 0; c.brT = 0; }

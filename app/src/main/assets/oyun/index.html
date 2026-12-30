@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Toz Ralli</title>
-<meta name="claude:search" content="Toz Ralli: tarayıcıda oynanan 3D ralli oyunu. Dört etapta (Kapadokya, Kaçkarlar, Uludağ, gece Toroslar) 4 araba aynı anda yarışır, ekran hep yataydır. Garajda araba ve renk seçilir, kopilot viraj notları verir. Canlı 3D arka planlı ana menü. 3D rally racing game.">
+<meta name="claude:search" content="Toz Ralli: tarayıcıda oynanan 3D ralli oyunu. Yedi etapta (Kapadokya, Kaçkarlar, Uludağ, gece Toroslar, Yedigöller, Tuz Gölü, Ege) 4 araba aynı anda yarışır, ekran hep yataydır. Garajda altı araba ve renk seçilir. Canlı 3D arka planlı ana menü. 3D rally racing game.">
 <style>@font-face{font-family:'Kanit';font-style:italic;font-weight:900;src:url(baslik.ttf)}@font-face{font-family:'Saira Condensed';font-weight:500 600;src:url(yazi500.ttf)}@font-face{font-family:'Saira Condensed';font-weight:700 900;src:url(yazi700.ttf)}</style>
 <style>
 :root{--red:#e8361a;--ink:#10181b;--paper:#f7f2e6;--mut:#c9d0cd;--ease:cubic-bezier(.2,.9,.25,1)}
@@ -93,6 +93,8 @@ html.por{#menu .in{inset:20px 18px 26px;}#menu h1{font-size:min(calc(var(--w)*.0
 html.por{.top{left:18px;top:18px}#stages .info{bottom:auto;top:78px;left:18px}#stages .go{left:18px;right:18px}#stages .go .cta{flex:1}.card{height:200px}#cards{bottom:100px}}
 @media(max-height:360px),(orientation:portrait) and (max-width:360px){.card{height:140px}#cards{bottom:78px}#stages .go{bottom:14px}.top{top:12px}.top h2{font-size:30px}}
 .card{overflow:hidden;padding:12px 13px;grid-template-columns:1fr 46px;grid-template-rows:1fr auto;gap:4px 6px}.card svg{width:46px;height:100%;max-height:104px;grid-row:1}.card .m{font-size:15px;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.card .t{grid-column:1/3;font-size:15px}.card strong{font-size:19px}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;overflow:visible;bottom:82px;padding:0 20px}.card{max-width:none;min-width:0;height:min(116px,calc((var(--h) - 160px)/2));padding:11px 11px 8px;grid-template-columns:1fr 38px}.card.on{transform:translateY(-3px)}.card svg{width:38px;max-height:70px}.card strong{font-size:18px;margin-bottom:3px}.card .m{-webkit-line-clamp:2;font-size:14px}.card .t{font-size:14px}
+html.por{#cards{grid-template-columns:1fr 1fr}}#lbd button{width:32px}
 </style>
 <section id="stages" class="scr"><div class="top a"><button class="gh" data-go="menu">Geri</button><h2>Etap seç</h2></div>
 <div id="cards" class="b"></div><div class="info a" id="sinf" style="--i:2"></div><div class="go b" style="--i:3"><button class="cta" id="go">Start çizgisine</button></div></section>
@@ -147,10 +149,10 @@ html.por{#mpan,#mod.wide #mpan{left:0;top:42%;width:auto}#mod::before{background
 #hud{z-index:5;text-shadow:0 1px 5px #000a}#hud.on{pointer-events:none}#hud button,#hud .ctl{pointer-events:auto}
 #tm{position:absolute;left:calc(var(--mw) + 30px);top:14px;font-variant-numeric:tabular-nums}#tm b{font:italic 900 34px/1 'Kanit',sans-serif;display:block;font-variant-numeric:tabular-nums}#tm span{display:inline-block;margin-top:4px;padding:2px 10px;font-weight:700;font-size:18px;background:#10181bc0;text-shadow:none}#tm span.up{background:#0e7a43}#tm span.dn{background:var(--red)}
 #tm{display:flex;gap:12px}#ps{font:italic 900 62px/.95 'Kanit','Arial Black',sans-serif}#ps small{font-size:26px}#tags s{position:absolute;left:0;top:0;text-decoration:none;font-weight:700;font-size:15px;line-height:1;padding:3px 8px;background:#10181bb8;text-shadow:none;white-space:nowrap;visibility:hidden}
-#nt{position:absolute;left:calc(var(--mw) + 224px);top:12px;display:flex;gap:6px;align-items:flex-start;text-shadow:none}
-#nt .n{background:var(--paper);color:var(--ink);width:88px;height:92px;display:grid;place-items:center;position:relative;animation:nin .3s var(--ease)}#nt .n+.n{transform:scale(.66);transform-origin:0 0;opacity:.85}
+#nt{position:absolute;left:calc(var(--mw) + 262px);top:12px;display:flex;gap:6px;align-items:flex-start;text-shadow:none}
+#nt .n{background:#f7f2e6d9;color:var(--ink);width:50px;height:54px;display:grid;place-items:center;position:relative;animation:nin .3s var(--ease)}#nt .n+.n{transform:scale(.66);transform-origin:0 0;opacity:.85}
 @keyframes nin{from{translate:40px 0;opacity:0}}
-#nt svg{width:58px;height:58px;margin-top:-20px}#nt b{position:absolute;bottom:2px;left:0;right:0;text-align:center;font:700 19px/1.2 'Saira Condensed',sans-serif}#nt .n.hot{background:var(--red);color:#fff}
+#nt svg{width:32px;height:32px;margin-top:-14px}#nt b{position:absolute;bottom:2px;left:0;right:0;text-align:center;white-space:nowrap;font:700 13px/1.1 'Saira Condensed',sans-serif}#nt .n.hot{background:var(--red);color:#fff}
 #hud{--mw:clamp(92px,calc(var(--h)*.29),118px)}
 #map{position:absolute;left:18px;top:12px;width:var(--mw);display:block;text-shadow:none}#mc{display:block;width:100%;height:var(--mw);border-radius:50%;background:#26302f;box-shadow:0 0 0 3px #10181b,0 0 0 5px #f7f2e6d9,0 4px 14px #000a}
 #hud.mbig #mc{height:clamp(120px,calc(var(--h) - 236px),200px);border-radius:16px}#mk{position:relative;display:inline-block;margin-top:-9px;height:21px;padding:0 9px;background:var(--ink);color:var(--paper);font-weight:700;font-size:14px;line-height:21px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -164,11 +166,11 @@ html.por{#mpan,#mod.wide #mpan{left:0;top:42%;width:auto}#mod::before{background
 #gas{right:18px;bottom:18px;width:88px;height:136px}#brk{right:110px;bottom:18px;width:88px;height:100px}#hb{right:110px;bottom:124px;width:88px;height:56px}#hb::before{display:none}#hb{place-items:center;padding:0;font-size:17px}
 #hud.cock #wh{opacity:.3}#hud.cock .pd:not(.dn){background:#10181b55}#hud.btn #wh{display:none}#hud.btn #bl,#hud.btn #brr{display:grid}#hud.key .ctl{display:none}
 #cd{position:absolute;left:50%;top:44%;translate:-50% -50%;font-size:min(calc(var(--h)*.01*42),calc(var(--w)*.01*40))}#cd.p{animation:cd .9s var(--ease) both}@keyframes cd{from{scale:1.9;opacity:0}25%{scale:1;opacity:1}80%{opacity:1}to{opacity:0;scale:.92}}
-#msg{position:absolute;left:50%;top:128px;translate:-50% 0;font:italic 900 24px/1.1 'Kanit',sans-serif;text-align:center;opacity:0;transition:opacity .3s;white-space:nowrap}
+#msg{position:absolute;left:50%;top:92px;translate:-50% 0;font:italic 900 24px/1.1 'Kanit',sans-serif;text-align:center;opacity:0;transition:opacity .3s;white-space:nowrap}
 html.por{#nt{top:166px;left:140px}#msg{top:272px}.trk{width:calc(var(--w)*.01*58)}#wh{width:154px;height:154px;left:8px}#gas{right:10px;width:78px}#brk,#hb{right:90px;width:74px}#bl{left:6px;width:80px}#brr{left:88px;width:80px}#sp{right:16px}#sp b{font-size:46px}#hud .tb{right:12px}}
-@media(max-height:360px),(orientation:portrait) and (max-width:360px){#wh{width:148px;height:148px;bottom:8px}#gas{height:112px}#brk{height:84px}#hb{bottom:106px;height:46px}#nt .n{width:76px;height:80px}#nt svg{width:48px;height:48px}#msg{top:104px}}
+@media(max-height:360px),(orientation:portrait) and (max-width:360px){#wh{width:148px;height:148px;bottom:8px}#gas{height:112px}#brk{height:84px}#hb{bottom:106px;height:46px}#msg{top:104px}}
 @media (prefers-reduced-motion:reduce){.trk,.cta::after{animation:none}}
-@media(max-width:700px) and (orientation:landscape),(max-height:700px) and (orientation:portrait){#tm{gap:8px}#ps{font-size:46px}#ps small{font-size:20px}#tm b{font-size:26px}#tm span{font-size:15px;padding:2px 7px}#nt{left:calc(var(--mw) + 176px)}#nt .n+.n{display:none}}
+@media(max-width:700px) and (orientation:landscape),(max-height:700px) and (orientation:portrait){#tm{gap:8px}#ps{font-size:46px}#ps small{font-size:20px}#tm b{font-size:26px}#tm span{font-size:15px;padding:2px 7px}#nt{left:calc(var(--mw) + 212px)}#nt .n+.n{display:none}}
 </style>
 <section id="hud" class="scr"><div id="tm"><em id="ps">4<small>/4</small></em><div><b id="tv">0:00.0</b><span id="dl">Hazır</span></div></div><button id="map" aria-label="Harita: yakın veya bütün etap"><canvas id="mc"></canvas><span id="mk">Finişe 0,0 km</span></button><div id="tags"><s></s><s></s><s></s></div><div id="nt"></div>
 <div class="tb"><button class="ic" id="bcam" aria-label="Kamerayı değiştir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="ic" id="bced" aria-label="Kamerayı ayarla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg></button><button class="ic" id="brst" aria-label="Yola dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 5v5h5M5.5 10a7.5 7.5 0 1 1-1 5"/></svg></button><button class="ic" id="bps" aria-label="Duraklat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>
